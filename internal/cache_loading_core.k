@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_loading_core;
 
 import std;
 

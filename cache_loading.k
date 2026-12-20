@@ -1,7 +1,7 @@
 namespace cache_loading;
 
 import std;
-import .internal.core;
+import .internal.cache_loading_core;
 
 struct LoadingCache {
     cap:    i64    = 4,
@@ -33,7 +33,7 @@ fn load_once(c: LoadingCache&, key: i64) -> LoadReply {
             return LoadReply { ok: true, rc: 0, value: c.vals[i], from_cache: true };
         }
     }
-    let v = core::compute_origin(key);
+    let v = cache_loading_core::compute_origin(key);
     c.loads += 1;
     if c.len < c.cap {
         c.keys[c.len] = key;
