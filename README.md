@@ -1,6 +1,6 @@
 # k-cache-loading
 
-K0691 · 按需加载缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0691 · 按需加载缓存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 按需读穿加载缓存，命中直接返回缓存值，未命中仅加载一次并写入有界缓存，支持满载轮替淘汰。
 
@@ -11,7 +11,7 @@ K0691 · 按需加载缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_loading;`：
 
 ```sh
-k add kense-labs/k-cache-loading --version "^0.1.0"
+k add kense-labs/k-cache-loading --version "^0.1.1"
 k lock
 k audit
 ```
