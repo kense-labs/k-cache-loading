@@ -1,9 +1,35 @@
 # k-cache-loading
 
-**规划中 · Planned** · K0691 · P3 · [MIT](LICENSE)
+K0691 · 按需加载缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的按需加载缓存库，属于「数据与存储 / 缓存策略」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+按需读穿加载缓存，命中直接返回缓存值，未命中仅加载一次并写入有界缓存，支持满载轮替淘汰。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/cache.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`cache_loading.k`](cache_loading.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_loading;`：
+
+```sh
+k add kense-labs/k-cache-loading --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](cache_loading.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：容量 1..2、初始缓存键集合与目标键 0..3 共 32 组按需加载。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
