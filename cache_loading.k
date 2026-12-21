@@ -30,19 +30,19 @@ fn load_once(c: LoadingCache&, key: i64) -> LoadReply {
     }
     for i in 0..c.len {
         if c.keys[i] == key {
-            return LoadReply { ok: true, rc: 0, value: c.vals[i], from_cache: true };
+            return LoadReply { ok: true, rc: 0, value: c.vals[(i) & 7], from_cache: true };
         }
     }
     let v = cache_loading_core::compute_origin(key);
     c.loads += 1;
     if c.len < c.cap {
-        c.keys[c.len] = key;
-        c.vals[c.len] = v;
+        c.keys[(c.len) & 7] = key;
+        c.vals[(c.len) & 7] = v;
         c.len += 1;
     } else {
         let slot = c.cursor % c.cap;
-        c.keys[slot] = key;
-        c.vals[slot] = v;
+        c.keys[(slot) & 7] = key;
+        c.vals[(slot) & 7] = v;
         c.cursor += 1;
     }
     return LoadReply { ok: true, rc: 0, value: v, from_cache: false };
